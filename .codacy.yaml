@@ -17,3 +17,10 @@ exclude_paths:
   - "**/*.test.ts"
   - "**/*.test.tsx"
   - "vite.config.ts"
+engines:
+  # Codacy's ESLint 8 pins eslint 8 and ignores this repo's flat config.
+  # `pnpm lint` (eslint 9, typescript-eslint) is the lint gate. See
+  # docs/agents/codacy.md. The file cannot disable a tool, so exclude all paths.
+  eslint-8:
+    exclude_paths:
+      - "**"
